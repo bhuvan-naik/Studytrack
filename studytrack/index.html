@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>StudyTrack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-view="dashboard">
+  <aside class="side">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15.5 14"></polyline>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-title">StudyTrack</div>
+        <div class="logo-sub">Student Focus Suite</div>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <button data-nav="dashboard" class="on">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+        <span>Dashboard</span>
+      </button>
+      <button data-nav="timer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path><path d="M5 3 2 6"></path><path d="m22 6-3-3"></path><path d="M12 5V2"></path></svg>
+        <span>Study Timer</span>
+      </button>
+      <button data-nav="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+        <span>Study History</span>
+      </button>
+      <button data-nav="analytics">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        <span>Analytics</span>
+      </button>
+      <button data-nav="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div id="miniTimer" class="mini-timer" hidden data-nav="timer">
+      <div class="mini-dot"></div>
+      <div class="mini-info">
+        <span class="mini-lbl">Active session</span>
+        <strong id="miniClock">00:00:00</strong>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="page-head c12" data-v="dashboard timer">
+      <div>
+        <span class="eyebrow">Focus Workspace</span>
+        <h1>Ready to focus, Bhuvan?</h1>
+      </div>
+      <div class="date-pill" id="today"></div>
+    </header>
+
+    <section class="card c8 timer" data-v="dashboard timer">
+      <div class="ringwrap">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#10b981"/>
+            </linearGradient>
+          </defs>
+          <circle class="rbg" cx="100" cy="100" r="88"/>
+          <circle id="ring" cx="100" cy="100" r="88"/>
+        </svg>
+        <div class="clock">
+          <div id="clock">00:00:00</div>
+          <span id="state" class="pill">Idle</span>
+        </div>
+      </div>
+
+      <div class="tctl">
+        <div class="field-group">
+          <label class="field-label" for="subject">Subject</label>
+          <input id="subject" list="subjects" placeholder="e.g. Linear Algebra, Physics">
+          <datalist id="subjects"></datalist>
+        </div>
+        <div id="subjChips" class="chips"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="topic">Topic or notes</label>
+          <input id="topic" placeholder="What are you working on?">
+        </div>
+
+        <div class="btns timer-btns">
+          <button id="bStart" class="btn g">Start Focus</button>
+          <button id="bPause" class="btn">Pause</button>
+          <button id="bResume" class="btn g">Resume</button>
+          <button id="bStop" class="btn r">Stop &amp; save</button>
+        </div>
+        <div class="kbd-hint muted">Tip: Press <kbd>Space</kbd> anywhere to start or pause</div>
+      </div>
+    </section>
+
+    <section class="card c4 goal-card" data-v="dashboard timer">
+      <div class="hh">
+        <h2>Today's goal</h2>
+        <span id="goalBadge" class="badge">0%</span>
+      </div>
+      <div class="big" id="goalTxt">0.0h of 4h</div>
+      <div class="bar"><i id="goalBar"></i></div>
+      <p class="muted" id="goalPct"></p>
+      <div class="goal-foot muted">Daily target adjustable in <button type="button" class="link-btn" data-nav="settings">Settings</button></div>
+    </section>
+
+    <section class="c12 stats" id="stats" data-v="dashboard"></section>
+
+    <section class="card c12" data-v="dashboard">
+      <div class="hh">
+        <div>
+          <h2>Consistency</h2>
+          <p class="muted sub-desc">Daily study intensity relative to your target</p>
+        </div>
+        <div class="yr">
+          <button class="ib" id="yPrev" aria-label="Previous year">‹</button>
+          <b id="yLbl"></b>
+          <button class="ib" id="yNext" aria-label="Next year">›</button>
+        </div>
+      </div>
+      <div class="heatscroll">
+        <div class="heat-wrap">
+          <div id="heatMonths" class="heat-months"></div>
+          <div class="heat-body">
+            <div class="heat-days" aria-hidden="true">
+              <span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span>
+            </div>
+            <div id="heat"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hh heat-foot">
+        <span class="muted" id="heatInfo">Hover or tap a day to inspect</span>
+        <span class="legend muted">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span>
+      </div>
+    </section>
+
+    <section class="card c7" data-v="dashboard">
+      <div class="hh">
+        <h2>This week</h2>
+        <span class="muted sub-desc">Hours logged Mon–Sun</span>
+      </div>
+      <div class="cv"><canvas id="cWeek"></canvas></div>
+    </section>
+
+    <section class="card c5" data-v="dashboard">
+      <div class="hh">
+        <h2>Recent sessions</h2>
+        <button type="button" class="link-btn" data-nav="history">View all →</button>
+      </div>
+      <div id="recent"></div>
+    </section>
+
+    <section class="card c12" data-v="dashboard timer" id="tasksCard">
+      <div class="hh">
+        <div>
+          <h2>Study queue</h2>
+          <p class="muted sub-desc">Plan your tasks and click Focus to load them into the timer</p>
+        </div>
+        <span id="taskCount" class="badge">0 pending</span>
+      </div>
+      <form id="taskForm" class="task-form">
+        <input id="taskSubject" list="subjects" placeholder="Subject (e.g. Maths)">
+        <input id="taskTitle" placeholder="Task (e.g. Complete Chapter 4 exercises)" required>
+        <button type="submit" class="btn g">Add task</button>
+      </form>
+      <div id="taskList" class="task-list"></div>
+    </section>
+
+    <section class="card c12" data-v="history">
+      <div class="hh hist-head">
+        <div>
+          <h2>Study history</h2>
+          <p class="muted sub-desc">Review, edit, or log past study sessions</p>
+        </div>
+        <div class="hist-actions">
+          <input id="histSearch" type="search" placeholder="Search subject or topic...">
+          <select id="histSubj"><option value="">All subjects</option></select>
+          <button class="btn g" id="bAdd">+ Add session</button>
+        </div>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Subject</th>
+              <th>Topic</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Focused</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="c12 hh page-subhead" data-v="analytics">
+      <div>
+        <h2>Analytics</h2>
+        <p class="muted sub-desc">Deep dive into your study habits and subject distribution</p>
+      </div>
+      <select id="range" aria-label="Analytics period">
+        <option value="week">This week</option>
+        <option value="month">This month</option>
+        <option value="year">This year</option>
+      </select>
+    </section>
+    <section class="card c7" data-v="analytics"><h2>Hours by period</h2><div class="cv"><canvas id="cRange"></canvas></div></section>
+    <section class="card c5" data-v="analytics"><h2>By subject</h2><div class="cv"><canvas id="cSubj"></canvas></div></section>
+    <section class="card c6" data-v="analytics"><h2>Monthly hours</h2><div class="cv"><canvas id="cMonth"></canvas></div></section>
+    <section class="card c6" data-v="analytics"><h2>Daily trend (30 days)</h2><div class="cv"><canvas id="cTrend"></canvas></div></section>
+
+    <section class="c12 page-subhead" data-v="settings">
+      <h2>Settings</h2>
+      <p class="muted sub-desc">Customize your daily goal and manage local browser backups</p>
+    </section>
+    <section class="card c6" data-v="settings">
+      <h2>Daily target</h2>
+      <p class="muted">Set how many hours you aim to focus each day.</p>
+      <div class="settings-row">
+        <label class="field-label" for="goalIn">Hours per day</label>
+        <div class="inline-field">
+          <input id="goalIn" type="number" min="0.5" max="24" step="0.5">
+          <button class="btn g" id="bGoal">Save target</button>
+        </div>
+      </div>
+    </section>
+    <section class="card c6" data-v="settings">
+      <h2>Your data</h2>
+      <p class="muted">Stored only in this browser. Nothing leaves your computer.</p>
+      <div class="btns">
+        <button class="btn" id="bJson">Export JSON</button>
+        <button class="btn" id="bCsv">Export CSV</button>
+        <button class="btn" id="bImp">Import JSON</button>
+        <button class="btn r" id="bClear">Delete all</button>
+      </div>
+      <input type="file" id="file" accept=".json" hidden>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button data-nav="dashboard" class="on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>
+      <span>Home</span>
+    </button>
+    <button data-nav="timer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2"></path></svg>
+      <span>Timer</span>
+    </button>
+    <button data-nav="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+      <span>History</span>
+    </button>
+    <button data-nav="analytics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+      <span>Stats</span>
+    </button>
+    <button data-nav="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <dialog id="dlg">
+    <form id="f">
+      <div class="dlg-head">
+        <h2 id="dTitle">Session</h2>
+      </div>
+      <input type="hidden" id="fId">
+      <div class="form-grid">
+        <label>Date<input id="fDate" type="date" required></label>
+        <label>Start time<input id="fStart" type="time" required></label>
+      </div>
+      <label>Subject<input id="fSub" list="subjects" required></label>
+      <label>Topic<input id="fTop" placeholder="Optional notes"></label>
+      <label>Focused minutes<input id="fMin" type="number" min="1" required></label>
+      <div class="btns dlg-btns">
+        <button type="button" class="btn" id="fCancel">Cancel</button>
+        <button class="btn g">Save session</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="js/chart.umd.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
